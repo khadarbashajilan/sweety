@@ -1,13 +1,25 @@
 /**
- * @file Root component of the client.
+ * @file Root component: the route table.
  */
 
-/** Placeholder screen until the pages are built. */
+import { Navigate, Route, Routes } from 'react-router-dom';
+import ProtectedRoute from './components/ProtectedRoute';
+import LoginPage from './pages/LoginPage';
+import ReadingsPage from './pages/ReadingsPage';
+import RegisterPage from './pages/RegisterPage';
+import ReportsPage from './pages/ReportsPage';
+
+/** Public login and register pages; readings and reports need a login. */
 export default function App() {
   return (
-    <main>
-      <h1>Sweety</h1>
-      <p>Blood glucose tracker</p>
-    </main>
+    <Routes>
+      <Route path="/login" element={<LoginPage />} />
+      <Route path="/register" element={<RegisterPage />} />
+      <Route element={<ProtectedRoute />}>
+        <Route path="/readings" element={<ReadingsPage />} />
+        <Route path="/reports" element={<ReportsPage />} />
+      </Route>
+      <Route path="*" element={<Navigate to="/readings" replace />} />
+    </Routes>
   );
 }

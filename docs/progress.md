@@ -9,9 +9,10 @@ Last updated: 29 November 2026
 - Phase 3: readings add, list, edit and delete with all 7 rules. Checked by script against the running API (63 checks: rules and their order, boundaries, ownership, full-day edits, simultaneous requests).
 - Phase 4: daily, month-to-date and monthly reports. Checked by script against the running API (31 checks: date ranges incl. January and leap year, figures, empty ranges, other users excluded, future dates).
 - Phase 5: `npm run seed` creates `demo@sweety.app` with readings from the 1st of last month to today. Checked: runs twice, no future dates, some days under 4 readings, high and low outliers, demo login and all three reports work.
+- Phase 6a: login and register pages, protected routes and nav bar. Checked in a headless browser (15 checks). Readings and reports pages are still placeholders.
 
 ## Next
-- Phase 6: Frontend.
+- Phase 6b: readings page, then 6c: reports page.
 
 ## Phases
 - [x] 0. Setup (see Skipped)
