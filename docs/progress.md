@@ -36,7 +36,7 @@ Last updated: 29 November 2026
 ## Skipped or moved
 - Claude Code hooks and the `phase-check` skill: skipped. The plan still mentions them.
 - Frontend tests, Redis, reminders and the doctor role.
-- `demo/` holds the demo video and screenshots; `demo/source/` (raw recordings) is ignored. The screenshots predate the Chart page.
+- `demo/` holds the demo video and screenshots; `demo/source/` (raw recordings) is ignored. The screenshots include the Chart page.
 
 ## Decisions
 - Features are checked by hand; the project has no tests.
