@@ -11,9 +11,11 @@ Last updated: 29 November 2026
 - Phase 5: `npm run seed` creates `demo@sweety.app` with readings from the 1st of last month to today. Checked: runs twice, no future dates, some days under 4 readings, high and low outliers, demo login and all three reports work.
 - Phase 6a: login and register pages, protected routes and nav bar. Checked in a headless browser (15 checks).
 - Phase 6b: readings page with add, edit, delete (with confirmation), all 7 messages, loading, empty and error states. Checked in a headless browser (33 checks).
+- Phase 6c: reports page with three report cards and empty states. Checked in a headless browser (11 checks).
+- `README.md` written.
 
 ## Next
-- Phase 6c: reports page.
+- Phase 7: screenshots or recording if the submission needs them, then submit.
 
 ## Phases
 - [x] 0. Setup (see Skipped)
@@ -22,13 +24,13 @@ Last updated: 29 November 2026
 - [x] 3. Readings API
 - [x] 4. Reports API
 - [x] 5. Seed
-- [ ] 6. Frontend
+- [x] 6. Frontend
 - [ ] 7. Docs and submission
 - [ ] 8. Bonus (optional)
 
 ## Skipped or moved
-- Claude Code hooks and the `phase-check` skill: skipped. `AGENTS.md` and the plan still mention them.
-- `README.md`: moved to phase 7.
+- Claude Code hooks and the `phase-check` skill: skipped. The plan still mentions them.
+- Screenshots: not taken, at the user's request.
 
 ## Decisions
 - Features are checked by hand; the project has no tests.

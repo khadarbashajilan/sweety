@@ -21,7 +21,7 @@ Sweety is a blood glucose tracker. A patient records up to 4 readings a day and 
 - `server/src/`: `app.ts`, `server.ts`, `config.ts`, `db/`, `constants/`, `middleware/`, `utils/`, `modules/{auth,readings,reports}/`
 - `server/scripts/` (migrate, seed)
 - `client/src/`: `api/`, `context/`, `constants/`, `utils/`, `components/`, `pages/`
-- `scripts/`, `.githooks/`, `.agents/skills/`: checks, hooks and skills
+- `scripts/`, `.githooks/`: checks and Git hooks
 
 ## Commands
 
@@ -117,12 +117,6 @@ Each returns `from`, `to`, `count`, `highest`, `lowest`, `average` (1 decimal). 
 - No Phase 8 (bonus) until the Definition of Done (plan Section 10) is complete.
 - When unsure, take the simplest option and record the assumption in `README.md` → Notes.
 - A question from the user is not a request to change files.
-
-## Skills
-
-Plain instructions in `.agents/skills/<name>/SKILL.md` (created in Phase 0). Read them directly if your tool does not load skills.
-
-- `phase-check`: verify the phase checklist, type check, lint, commit, stop.
 
 ## Don'ts
 

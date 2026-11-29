@@ -25,3 +25,18 @@ export interface Reading {
   slotLabel: string;
   value: number;
 }
+
+/** Figures for a date range. highest, lowest and average are null when count is 0. */
+export interface Report {
+  from: string;
+  to: string;
+  count: number;
+  highest: number | null;
+  lowest: number | null;
+  average: number | null;
+}
+
+/** The daily report also lists that day's readings. */
+export interface DailyReport extends Report {
+  readings: Pick<Reading, 'id' | 'slot' | 'slotLabel' | 'value'>[];
+}
