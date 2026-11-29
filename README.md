@@ -1,3 +1,6 @@
+
+
+
 # Sweety
 
 A blood glucose tracker. A patient records up to four readings a day and sees daily, month-to-date and monthly reports, plus a chart of the month.
@@ -6,9 +9,7 @@ Built with **PostgreSQL, Express, React and Node.js**, written in **TypeScript**
 
 ## Demo
 
-<!-- VIDEO: on GitHub, edit this file, drag demo/sweety-demo.mp4 onto the empty line below this comment, then commit. -->
-
-[Watch the demo video](demo/sweety-demo.mp4) (1.5 minutes, 1080p, no sound)
+https://github.com/user-attachments/assets/4886e85c-4ce5-48d6-8d81-7b70542cc0a7
 
 Demo login, after running the seed script:
 
