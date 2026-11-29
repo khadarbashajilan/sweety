@@ -33,14 +33,17 @@ const value = z.unknown().transform((raw, ctx) => {
 
 const date = z.string({ error: invalidDate }).refine(isValidIsoDate, invalidDate);
 
+/** Rules 3 and 4: a valid date that is not after today. Also used by the reports. */
+export const notFutureDate = z
+  .string({ error: invalidDate })
+  .refine(isValidIsoDate, { error: invalidDate, abort: true })
+  .refine((day) => !isFuture(day), futureDate);
+
 /** Body of POST and PUT. The key order is the order in which the rules are reported. */
 export const readingSchema = z.object(
   {
     value,
-    date: z
-      .string({ error: invalidDate })
-      .refine(isValidIsoDate, { error: invalidDate, abort: true })
-      .refine((day) => !isFuture(day), futureDate),
+    date: notFutureDate,
     slot: z.enum(SLOT_KEYS, { error: invalidSlot }),
   },
   { error: 'Invalid request body.' },
