@@ -20,5 +20,8 @@ Last updated: 29 November 2026
 - [ ] 7. Docs and submission
 - [ ] 8. Bonus (optional)
 
+## Decisions
+- Features are checked by hand; the project has no tests.
+
 ## Open questions
 - Does the assignment allow TypeScript, and agent files in the repo?

@@ -14,12 +14,12 @@ Sweety is a blood glucose tracker. A patient records up to 4 readings a day and 
 - Server: Node.js LTS, Express 5, `pg` with plain SQL, `zod`, `bcryptjs`, `jsonwebtoken`; compiled to CommonJS
 - Database: PostgreSQL 17 in Docker
 - Client: React, Vite, React Router, Axios, plain CSS
-- Tests and tooling: Jest, `ts-jest`, Supertest, `tsx`, ESLint, Prettier
+- Tooling: `tsx`, ESLint, Prettier
 
 ## Structure
 
 - `server/src/`: `app.ts`, `server.ts`, `config.ts`, `db/`, `constants/`, `middleware/`, `utils/`, `modules/{auth,readings,reports}/`
-- `server/scripts/` (migrate, seed), `server/tests/{unit,integration}/`
+- `server/scripts/` (migrate, seed)
 - `client/src/`: `api/`, `context/`, `constants/`, `utils/`, `components/`, `pages/`
 - `scripts/`, `.githooks/`, `.agents/skills/`: checks, hooks and skills
 
@@ -31,7 +31,7 @@ These work once Phase 0 has created the project.
 git config core.hooksPath .githooks   # once per clone
 docker compose up -d --wait           # database
 
-cd server && npm run migrate          # also: seed, dev, build, test, typecheck, lint
+cd server && npm run migrate          # also: seed, dev, build, typecheck, lint
 cd client && npm run dev              # also: typecheck, lint
 ```
 
@@ -96,15 +96,15 @@ Each returns `from`, `to`, `count`, `highest`, `lowest`, `average` (1 decimal). 
 - `AVG` and `ROUND` come back as strings; convert with `Number()`.
 - Postgres `23505`: check `err.constraint`. `uq_reading_user_date_slot` is a duplicate slot, `users_email_key` a duplicate email.
 
-## Testing
+## Checks
 
-- Write or update tests with every backend feature.
-- Tests use only `DATABASE_URL_TEST`, and refuse to truncate unless the database name ends in `_test`.
-- Tests, type check and lint must pass before each commit.
+- Do not add tests or test packages.
+- Type check and lint must pass before each commit.
+- Check each feature by hand (for example with `curl`) and report what you checked.
 
 ## Git
 
-- Small conventional commits on `main` (`feat:`, `fix:`, `test:`, `docs:`, `chore:`, `refactor:`).
+- Small conventional commits on `main` (`feat:`, `fix:`, `docs:`, `chore:`, `refactor:`).
 - Use the user's Git name and email.
 - **Never name an agent or AI tool in commit or PR details:** no `Co-Authored-By`, no "Generated with", nothing in message, author or committer.
 - **Never push.** Do not run `git push`, create the remote repo, or set `ALLOW_PUSH`. The user does that.
@@ -121,8 +121,7 @@ Each returns `from`, `to`, `count`, `highest`, `lowest`, `average` (1 decimal). 
 
 Plain instructions in `.agents/skills/<name>/SKILL.md` (created in Phase 0). Read them directly if your tool does not load skills.
 
-- `run-tests`: start the database, run tests, read failures.
-- `phase-check`: verify the phase checklist, test, lint, commit, stop.
+- `phase-check`: verify the phase checklist, type check, lint, commit, stop.
 
 ## Don'ts
 
