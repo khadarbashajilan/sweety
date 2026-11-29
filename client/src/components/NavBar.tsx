@@ -10,16 +10,20 @@ export default function NavBar() {
   const { user, logout } = useAuth();
 
   return (
-    <nav>
-      <strong>Sweety</strong>
-      <NavLink to="/readings">Readings</NavLink>
-      <NavLink to="/reports">Reports</NavLink>
-      <div className="account">
-        <span>{user?.name}</span>
-        <button type="button" onClick={logout}>
-          Logout
-        </button>
+    <header className="topbar">
+      <div className="topbar-inner">
+        <strong className="brand">Sweety</strong>
+        <nav aria-label="Main">
+          <NavLink to="/readings">Readings</NavLink>
+          <NavLink to="/reports">Reports</NavLink>
+        </nav>
+        <div className="account">
+          <span>{user?.name}</span>
+          <button type="button" className="quiet" onClick={logout}>
+            Logout
+          </button>
+        </div>
       </div>
-    </nav>
+    </header>
   );
 }

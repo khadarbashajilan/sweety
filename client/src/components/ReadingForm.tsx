@@ -52,17 +52,23 @@ export default function ReadingForm({ initialDate, editing, onSaved, onCancel }:
   /** Updates one field of the draft. */
   const change = (name: keyof ReadingDraft, text: string) => setDraft({ ...draft, [name]: text });
 
+  /** Marks the field at fault and links it to its message. */
+  const invalid = (field: string) =>
+    error?.field === field
+      ? { 'aria-invalid': true, 'aria-describedby': `reading-${field}-error` }
+      : {};
+
   /** The error under a field, if it is the one at fault. */
   const errorFor = (field: string | null) =>
     error?.field === field && (
-      <span className="error" role="alert">
+      <span className="error" role="alert" id={`reading-${field}-error`}>
         {error.message}
       </span>
     );
 
   return (
     <form
-      className="card"
+      className="panel reading-form"
       noValidate
       onSubmit={(event) => {
         event.preventDefault();
@@ -74,6 +80,7 @@ export default function ReadingForm({ initialDate, editing, onSaved, onCancel }:
         Date
         <input
           type="date"
+          {...invalid('date')}
           max={todayInAppTz()}
           value={draft.date}
           onChange={(event) => change('date', event.target.value)}
@@ -82,7 +89,11 @@ export default function ReadingForm({ initialDate, editing, onSaved, onCancel }:
       {errorFor('date')}
       <label>
         Time slot
-        <select value={draft.slot} onChange={(event) => change('slot', event.target.value)}>
+        <select
+          {...invalid('slot')}
+          value={draft.slot}
+          onChange={(event) => change('slot', event.target.value)}
+        >
           <option value="">Choose a slot</option>
           {Object.entries(SLOTS).map(([key, label]) => (
             <option key={key} value={key}>
@@ -95,7 +106,10 @@ export default function ReadingForm({ initialDate, editing, onSaved, onCancel }:
       <label>
         Glucose (mg/dl)
         <input
+          className="value-input"
           inputMode="numeric"
+          autoComplete="off"
+          {...invalid('value')}
           value={draft.value}
           onChange={(event) => change('value', event.target.value)}
         />

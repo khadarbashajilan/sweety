@@ -2,7 +2,17 @@
  * @file Friendly message for when there is nothing to show.
  */
 
-/** A muted box with the given text. */
-export default function EmptyState({ message }: { message: string }) {
-  return <p className="empty">{message}</p>;
+interface Props {
+  message: string;
+  hint?: string;
+}
+
+/** The message, with an optional line on what to do next. */
+export default function EmptyState({ message, hint }: Props) {
+  return (
+    <div className="empty">
+      <p>{message}</p>
+      {hint && <p className="hint">{hint}</p>}
+    </div>
+  );
 }

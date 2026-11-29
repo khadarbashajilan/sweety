@@ -5,14 +5,14 @@
 import { useEffect, useState } from 'react';
 import { api, errorMessage } from '../api/client';
 import ReportCard from '../components/ReportCard';
+import Skeleton from '../components/Skeleton';
 import type { DailyReport, Report } from '../types';
 import { todayInAppTz } from '../utils/dates';
 import { dateError } from '../utils/validateReading';
 
 /** The outcome of the latest load: either the three reports or an error. */
 type Loaded = { date: string } & (
-  | { daily: DailyReport; monthToDate: Report; monthly: Report; error?: never }
-  | { error: string }
+  { daily: DailyReport; monthToDate: Report; monthly: Report; error?: never } | { error: string }
 );
 
 /** Fetches all three reports for a date. */
@@ -61,25 +61,29 @@ export default function ReportsPage() {
 
   return (
     <>
-      <h1>Reports</h1>
-      <label>
-        Report date
-        <input
-          type="date"
-          max={todayInAppTz()}
-          value={picked}
-          onChange={(event) => showDate(event.target.value)}
-        />
-      </label>
-      {pickedError && (
-        <p className="error" role="alert">
-          {pickedError}
-        </p>
-      )}
+      <div className="page-head">
+        <h1>Reports</h1>
+        <div>
+          <label className="date-filter">
+            Report date
+            <input
+              type="date"
+              max={todayInAppTz()}
+              value={picked}
+              onChange={(event) => showDate(event.target.value)}
+            />
+          </label>
+          {pickedError && (
+            <p className="error" role="alert">
+              {pickedError}
+            </p>
+          )}
+        </div>
+      </div>
 
-      <div aria-live="polite">
+      <div className="reports" aria-live="polite">
         {loaded?.date !== date ? (
-          <p>Loading…</p>
+          <Skeleton rows={3} />
         ) : loaded.error !== undefined ? (
           <p className="error" role="alert">
             {loaded.error}
@@ -91,7 +95,9 @@ export default function ReportsPage() {
                 {loaded.daily.readings.map((reading) => (
                   <li key={reading.id}>
                     <span>{reading.slotLabel}</span>
-                    <strong>{reading.value} mg/dl</strong>
+                    <strong>
+                      {reading.value} <small>mg/dl</small>
+                    </strong>
                   </li>
                 ))}
               </ul>

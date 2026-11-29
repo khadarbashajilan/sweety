@@ -39,37 +39,43 @@ export default function AuthForm({ title, fields, onSubmit, footer }: Props) {
 
   return (
     <main className="auth">
-      <h1>{title}</h1>
-      {/* noValidate: the server's messages are shown instead of the browser's */}
-      <form
-        noValidate
-        onSubmit={(event) => {
-          event.preventDefault();
-          void submit();
-        }}
-      >
-        {fields.map((field) => (
-          <label key={field.name}>
-            {field.label}
-            <input
-              name={field.name}
-              type={field.type}
-              autoComplete={field.autoComplete}
-              value={values[field.name] ?? ''}
-              onChange={(event) => setValues({ ...values, [field.name]: event.target.value })}
-            />
-          </label>
-        ))}
-        {error && (
-          <p className="error" role="alert">
-            {error}
-          </p>
-        )}
-        <button type="submit" disabled={busy}>
-          {busy ? 'Please wait…' : title}
-        </button>
-      </form>
-      <p>{footer}</p>
+      <div className="auth-intro">
+        <p className="brand">Sweety</p>
+        <p>Record up to four glucose readings a day, then see how they add up.</p>
+      </div>
+      <div className="panel">
+        <h1>{title}</h1>
+        {/* noValidate: the server's messages are shown instead of the browser's */}
+        <form
+          noValidate
+          onSubmit={(event) => {
+            event.preventDefault();
+            void submit();
+          }}
+        >
+          {fields.map((field) => (
+            <label key={field.name}>
+              {field.label}
+              <input
+                name={field.name}
+                type={field.type}
+                autoComplete={field.autoComplete}
+                value={values[field.name] ?? ''}
+                onChange={(event) => setValues({ ...values, [field.name]: event.target.value })}
+              />
+            </label>
+          ))}
+          {error && (
+            <p className="error" role="alert">
+              {error}
+            </p>
+          )}
+          <button type="submit" disabled={busy}>
+            {busy ? 'Please wait…' : title}
+          </button>
+        </form>
+        <p className="auth-footer">{footer}</p>
+      </div>
     </main>
   );
 }
