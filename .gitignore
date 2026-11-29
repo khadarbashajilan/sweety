@@ -5,3 +5,6 @@ dist/
 !.env.example
 *.log
 .claude/settings.local.json
+
+# raw recordings used to make the demo video
+demo/source/

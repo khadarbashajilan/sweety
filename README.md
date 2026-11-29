@@ -103,3 +103,32 @@ Assumptions:
 - The login token is kept in `localStorage`, which is simpler than an httpOnly cookie but less secure.
 
 With more time: httpOnly cookie login with refresh tokens, rate limiting on login, reminders, a doctor role and CI.
+
+## Demo
+
+### Video
+
+[demo/sweety-demo.mp4](demo/sweety-demo.mp4): about 1.5 minutes, 1080p, no sound.
+
+It shows creating an account, adding readings with validation messages (value range, one reading per slot, four per day), editing and deleting, the three reports and their empty state, and the month chart with its table view. The browser's delete confirmation box is not visible in the recording.
+
+### Screenshots
+
+These were taken before the Chart page was added, so the chart appears only in the video.
+
+| Screen | File |
+|---|---|
+| Register, with the duplicate email message | [01-register.png](demo/01-register.png) |
+| Log in | [02-login.png](demo/02-login.png) |
+| Readings for a day | [03-readings.png](demo/03-readings.png) |
+| Validation: value out of range | [04-validation-value-range.png](demo/04-validation-value-range.png) |
+| Validation: daily limit | [05-validation-daily-limit.png](demo/05-validation-daily-limit.png) |
+| Editing a reading | [06-edit-reading.png](demo/06-edit-reading.png) |
+| Reports | [07-reports.png](demo/07-reports.png) |
+| Reports with no readings | [08-reports-empty-state.png](demo/08-reports-empty-state.png) |
+| Readings on a phone-width screen | [09-mobile-readings.png](demo/09-mobile-readings.png) |
+| Reports in the light theme | [10-reports-light.png](demo/10-reports-light.png) |
+
+![Readings page](demo/03-readings.png)
+
+![Reports page](demo/07-reports.png)

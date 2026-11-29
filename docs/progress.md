@@ -19,9 +19,8 @@ Last updated: 29 November 2026
 - Phase 8 (bonus): `?page=&limit=` on `GET /api/readings`; month trend chart with tooltip and table view (on its own `/chart` page); Docker for server and client behind the `app` profile. Checked: pagination limits and errors, chart in both themes and at phone width, full stack in containers.
 
 ## Next
-- Commit and push the bonus work.
-- Retake the reports screenshots (they predate the chart).
-- Submit the repository link and screenshots (due 1 December 2026).
+- Review, commit and push `demo/` and the README demo section.
+- Submit the repository link (due 1 December 2026).
 
 ## Phases
 - [x] 0. Setup (see Skipped)
@@ -37,7 +36,7 @@ Last updated: 29 November 2026
 ## Skipped or moved
 - Claude Code hooks and the `phase-check` skill: skipped. The plan still mentions them.
 - Frontend tests, Redis, reminders and the doctor role.
-- Screenshots are kept in `submit/`, which is not committed.
+- `demo/` holds the demo video and screenshots; `demo/source/` (raw recordings) is ignored. The screenshots predate the Chart page.
 
 ## Decisions
 - Features are checked by hand; the project has no tests.
