@@ -1,7 +1,8 @@
 /**
- * @file Line chart of the selected month's readings, one line per slot, with a table view.
+ * @file Line chart of the selected month's readings, one line per slot, with a switch to a table view.
  */
 
+import { useState } from 'react';
 import {
   CartesianGrid,
   Line,
@@ -65,39 +66,130 @@ interface Props {
   to: string;
 }
 
-/** Legend, chart and the same numbers as a table. */
+/** Average of one slot over the range, or null if it has no readings. */
+function slotAverage(readings: Reading[], slot: Slot): string | null {
+  const values = readings
+    .filter((reading) => reading.slot === slot)
+    .map((reading) => reading.value);
+  if (values.length === 0) return null;
+  return (values.reduce((sum, value) => sum + value, 0) / values.length).toFixed(1);
+}
+
+/** The weekday of a 'YYYY-MM-DD' date, such as 'Sun'. */
+const weekday = (date: string) =>
+  new Intl.DateTimeFormat('en-GB', { weekday: 'short', timeZone: 'UTC' }).format(
+    new Date(`${date}T00:00:00Z`),
+  );
+
+/** The same numbers as the chart, newest day first. */
+function DayTable({ days }: { days: Day[] }) {
+  return (
+    <div className="table-scroll" tabIndex={0} role="region" aria-label="Readings table">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Date</th>
+            {SERIES.map(({ slot, label, color }) => (
+              <th scope="col" key={slot}>
+                <i style={{ background: color }} aria-hidden="true" />
+                {label}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {[...days].reverse().map((day) => (
+            <tr key={day.date}>
+              <th scope="row">
+                {formatDate(day.date)}
+                <small>{weekday(day.date)}</small>
+              </th>
+              {SERIES.map(({ slot }) => (
+                <td key={slot}>{day[slot] ?? <span className="missing">-</span>}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+/** The month as a chart or as a table, chosen with a switch. */
 export default function TrendChart({ readings, from, to }: Props) {
+  const [view, setView] = useState<'chart' | 'table'>('chart');
+  const [hidden, setHidden] = useState<Slot[]>([]);
   const days = toDays(readings, from, to);
   const axis = { tick: { fill: 'var(--muted)', fontSize: 12 }, tickLine: false };
 
+  /** Shows or hides one line, keeping at least one on screen. */
+  const toggle = (slot: Slot) =>
+    setHidden((current) => {
+      if (current.includes(slot)) return current.filter((item) => item !== slot);
+      return current.length < SERIES.length - 1 ? [...current, slot] : current;
+    });
+
   return (
     <section className="panel trend" aria-label="Month trend">
-      <h2>Month trend</h2>
-      <p className="range">
-        {formatDate(from)} to {formatDate(to)}, in mg/dl
-      </p>
+      <div className="trend-head">
+        <div>
+          <h2>Month trend</h2>
+          <p className="range">
+            {formatDate(from)} to {formatDate(to)}, in mg/dl
+          </p>
+        </div>
+        {readings.length > 0 && (
+          <div className="segmented" role="group" aria-label="View">
+            {(['chart', 'table'] as const).map((option) => (
+              <button
+                type="button"
+                key={option}
+                aria-pressed={view === option}
+                onClick={() => setView(option)}
+              >
+                {option === 'chart' ? 'Chart' : 'Table'}
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
 
       {readings.length === 0 ? (
         <EmptyState message="No readings in this period." />
+      ) : view === 'table' ? (
+        <DayTable days={days} />
       ) : (
         <>
-          <ul className="legend">
+          <div
+            className="slot-tiles"
+            role="group"
+            aria-label="Average by slot; select to show or hide"
+          >
             {SERIES.map(({ slot, label, color }) => (
-              <li key={slot}>
-                <i style={{ background: color }} aria-hidden="true" />
-                {label}
-              </li>
+              <button
+                type="button"
+                key={slot}
+                aria-pressed={!hidden.includes(slot)}
+                onClick={() => toggle(slot)}
+              >
+                <span>
+                  <i style={{ background: color }} aria-hidden="true" />
+                  {label}
+                </span>
+                <strong>{slotAverage(readings, slot) ?? '-'}</strong>
+                <small>average</small>
+              </button>
             ))}
-          </ul>
+          </div>
 
-          <ResponsiveContainer width="100%" height={280}>
+          <ResponsiveContainer width="100%" height={340}>
             <LineChart data={days} margin={{ top: 8, right: 8, bottom: 0, left: -16 }}>
-              <CartesianGrid stroke="var(--line)" vertical={false} />
+              <CartesianGrid stroke="var(--line)" strokeDasharray="0" vertical={false} />
               <XAxis
                 {...axis}
                 dataKey="date"
                 tickFormatter={(date: string) => String(Number(date.slice(8)))}
-                axisLine={{ stroke: 'var(--line-strong)' }}
+                axisLine={false}
               />
               <YAxis {...axis} axisLine={false} domain={['auto', 'auto']} />
               <Tooltip
@@ -109,45 +201,19 @@ export default function TrendChart({ readings, from, to }: Props) {
               {SERIES.map(({ slot, label, color }) => (
                 <Line
                   key={slot}
+                  type="monotone"
+                  hide={hidden.includes(slot)}
                   dataKey={slot}
                   name={label}
                   stroke={color}
                   strokeWidth={2}
-                  dot={{ r: 2.5, fill: color, strokeWidth: 0 }}
+                  dot={{ r: 2, fill: color, strokeWidth: 0 }}
                   activeDot={{ r: 5, stroke: 'var(--surface)', strokeWidth: 2 }}
                   isAnimationActive={false}
                 />
               ))}
             </LineChart>
           </ResponsiveContainer>
-
-          <details>
-            <summary>View as table</summary>
-            <div className="table-scroll">
-              <table>
-                <thead>
-                  <tr>
-                    <th scope="col">Date</th>
-                    {SERIES.map(({ slot, label }) => (
-                      <th scope="col" key={slot}>
-                        {label}
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {days.map((day) => (
-                    <tr key={day.date}>
-                      <th scope="row">{formatDate(day.date)}</th>
-                      {SERIES.map(({ slot }) => (
-                        <td key={slot}>{day[slot] ?? '-'}</td>
-                      ))}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </details>
         </>
       )}
     </section>
