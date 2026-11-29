@@ -1,3 +1,7 @@
+/**
+ * @file Account logic and SQL: password hashing, tokens and user lookup.
+ */
+
 import bcrypt from 'bcryptjs';
 import jwt, { type SignOptions } from 'jsonwebtoken';
 import { config } from '../../config';
@@ -11,6 +15,7 @@ interface User {
   email: string;
 }
 
+/** Signs a JWT whose subject is the user id. */
 function createToken(userId: number): string {
   return jwt.sign({}, config.JWT_SECRET, {
     subject: String(userId),
@@ -18,6 +23,7 @@ function createToken(userId: number): string {
   });
 }
 
+/** Creates an account and returns the user with a token. */
 export async function register({ name, email, password }: RegisterInput) {
   const passwordHash = await bcrypt.hash(password, 10);
 
@@ -30,6 +36,7 @@ export async function register({ name, email, password }: RegisterInput) {
   return { user: rows[0], token: createToken(rows[0].id) };
 }
 
+/** Checks the credentials. An unknown email and a wrong password give the same error. */
 export async function login({ email, password }: LoginInput) {
   const { rows } = await pool.query<User & { password_hash: string }>(
     'SELECT id, name, email, password_hash FROM users WHERE email = $1',
@@ -45,6 +52,7 @@ export async function login({ email, password }: LoginInput) {
   return { user, token: createToken(user.id) };
 }
 
+/** Returns the user without the password hash, or 401 if the account is gone. */
 export async function getUser(userId: number): Promise<User> {
   const { rows } = await pool.query<User>('SELECT id, name, email FROM users WHERE id = $1', [
     userId,

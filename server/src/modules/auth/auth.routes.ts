@@ -1,3 +1,7 @@
+/**
+ * @file Routes mounted at /api/auth.
+ */
+
 import { Router } from 'express';
 import { requireAuth } from '../../middleware/auth';
 import { validateBody } from '../../middleware/validate';

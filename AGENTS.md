@@ -86,6 +86,7 @@ Each returns `from`, `to`, `count`, `highest`, `lowest`, `average` (1 decimal). 
 - Every readings and reports query filters by `req.user.id`, never by an id from the request.
 - camelCase in TypeScript and JSON, snake_case in SQL.
 - Errors use `AppError(status, message, field)`. Never send stack traces to the client.
+- Every source file starts with a module docstring (`/** @file ... */`), and every function, class and exported constant has a `/** */` doc comment.
 - Avoid `any`. Infer request types from `zod` schemas.
 - Functional React components and hooks; no state library.
 

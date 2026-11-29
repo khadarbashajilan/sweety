@@ -1,3 +1,7 @@
+/**
+ * @file Loads and validates environment variables. The process stops at startup if one is missing.
+ */
+
 import dotenv from 'dotenv';
 import { z } from 'zod';
 
@@ -21,4 +25,5 @@ if (!result.success) {
   throw new Error(`Invalid environment: ${problems.join(', ')}. See server/.env.example.`);
 }
 
+/** Validated settings, used instead of reading process.env directly. */
 export const config = result.data;

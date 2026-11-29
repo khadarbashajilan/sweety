@@ -1,10 +1,14 @@
+/**
+ * @file Database migration script, run with npm run migrate.
+ */
+
 import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { pool } from '../src/db/pool';
 
 const migrationsDir = path.join(__dirname, '../src/db/migrations');
 
-// Runs every .sql file in name order. The files are safe to run again.
+/** Runs every .sql file in name order. The files are safe to run again. */
 async function migrate() {
   const files = (await readdir(migrationsDir)).filter((file) => file.endsWith('.sql')).sort();
 

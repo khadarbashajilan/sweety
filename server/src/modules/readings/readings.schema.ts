@@ -1,3 +1,7 @@
+/**
+ * @file Input rules for readings: rules 1 to 5, reported in that order.
+ */
+
 import { z } from 'zod';
 import { SLOT_KEYS } from '../../constants/slots';
 import { isFuture, isValidIsoDate } from '../../utils/dates';
@@ -8,7 +12,7 @@ const invalidDate = 'Please enter a valid date.';
 const futureDate = 'Date cannot be in the future.';
 const invalidSlot = 'Please choose a valid time slot.';
 
-// Rules 1 and 2. A string of digits such as "120" is accepted.
+/** Rules 1 and 2. A string of digits such as "120" is accepted. */
 const value = z.unknown().transform((raw, ctx) => {
   const text = typeof raw === 'string' ? raw.trim() : raw;
 
@@ -29,7 +33,7 @@ const value = z.unknown().transform((raw, ctx) => {
 
 const date = z.string({ error: invalidDate }).refine(isValidIsoDate, invalidDate);
 
-// The key order is the order in which the rules are reported.
+/** Body of POST and PUT. The key order is the order in which the rules are reported. */
 export const readingSchema = z.object(
   {
     value,
@@ -42,7 +46,7 @@ export const readingSchema = z.object(
   { error: 'Invalid request body.' },
 );
 
-// Either ?date= or ?from=&to=
+/** Query of GET /api/readings: either ?date= or ?from=&to= */
 export const listQuerySchema = z.union(
   [z.object({ date }), z.object({ from: date, to: date })],
   { error: invalidDate },

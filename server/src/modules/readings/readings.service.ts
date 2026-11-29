@@ -1,3 +1,7 @@
+/**
+ * @file Readings logic and SQL, including rules 6 and 7. Every query is limited to the caller's user id.
+ */
+
 import type { PoolClient } from 'pg';
 import { SLOT_KEYS, SLOTS, type Slot } from '../../constants/slots';
 import { pool } from '../../db/pool';
@@ -13,6 +17,7 @@ interface ReadingRow {
 
 const COLUMNS = 'id, reading_date, slot, value_mgdl';
 
+/** Maps a database row to the API shape. */
 const toReading = (row: ReadingRow) => ({
   id: row.id,
   date: row.reading_date,
@@ -21,11 +26,14 @@ const toReading = (row: ReadingRow) => ({
   value: row.value_mgdl,
 });
 
+/** 404 used when a reading is missing or belongs to someone else. */
 const notFound = () => new AppError(404, 'Reading not found.');
 
+/** Rule 7: the slot is already used on that date. */
 const slotTaken = (slot: Slot) =>
   new AppError(409, `You already have an ${SLOTS[slot]} reading for this date.`, 'slot');
 
+/** Readings from one date to another, inclusive, ordered by date and slot. */
 export async function listByRange(userId: number, from: string, to: string) {
   const { rows } = await pool.query<ReadingRow>(
     `SELECT ${COLUMNS} FROM readings
@@ -36,9 +44,10 @@ export async function listByRange(userId: number, from: string, to: string) {
   return rows.map(toReading);
 }
 
+/** Readings for a single date, ordered by slot. */
 export const listByDate = (userId: number, date: string) => listByRange(userId, date, date);
 
-// Rules 6 and 7. excludeId is the reading being edited (0 when creating).
+/** Rules 6 and 7. excludeId is the reading being edited (0 when creating). */
 async function checkDayRules(
   client: PoolClient,
   userId: number,
@@ -56,8 +65,10 @@ async function checkDayRules(
   if (rows.some((row) => row.slot === slot)) throw slotTaken(slot);
 }
 
-// Runs a write in a transaction. If another request takes the slot first, the
-// unique constraint fails and is reported the same way as rule 7.
+/**
+ * Runs a write in a transaction. If another request takes the slot first, the
+ * unique constraint fails and is reported the same way as rule 7.
+ */
 async function inTransaction<T>(slot: Slot, work: (client: PoolClient) => Promise<T>) {
   const client = await pool.connect();
 
@@ -77,6 +88,7 @@ async function inTransaction<T>(slot: Slot, work: (client: PoolClient) => Promis
   }
 }
 
+/** Adds a reading after checking the day rules. */
 export function create(userId: number, input: ReadingInput) {
   return inTransaction(input.slot, async (client) => {
     await checkDayRules(client, userId, input, 0);
@@ -90,6 +102,7 @@ export function create(userId: number, input: ReadingInput) {
   });
 }
 
+/** Edits the caller's own reading, or responds 404. */
 export function update(userId: number, id: number, input: ReadingInput) {
   return inTransaction(input.slot, async (client) => {
     const owned = await client.query(
@@ -110,6 +123,7 @@ export function update(userId: number, id: number, input: ReadingInput) {
   });
 }
 
+/** Deletes the caller's own reading, or responds 404. */
 export async function remove(userId: number, id: number) {
   const { rowCount } = await pool.query('DELETE FROM readings WHERE id = $1 AND user_id = $2', [
     id,

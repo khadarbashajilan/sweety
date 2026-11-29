@@ -1,7 +1,10 @@
+/**
+ * @file Date helpers. Dates are handled as 'YYYY-MM-DD' strings, which also compare correctly as text.
+ */
+
 import { config } from '../config';
 
-// Dates are handled as 'YYYY-MM-DD' strings, which also compare correctly as text.
-
+/** Today's date in APP_TZ, as 'YYYY-MM-DD'. */
 export function todayInAppTz(now = new Date()): string {
   return new Intl.DateTimeFormat('en-CA', {
     timeZone: config.APP_TZ,
@@ -11,6 +14,7 @@ export function todayInAppTz(now = new Date()): string {
   }).format(now);
 }
 
+/** True for a real calendar date written as 'YYYY-MM-DD'. */
 export function isValidIsoDate(value: string): boolean {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value) || value.startsWith('0000')) return false;
 
@@ -19,6 +23,7 @@ export function isValidIsoDate(value: string): boolean {
   return !Number.isNaN(date.getTime()) && date.toISOString().startsWith(value);
 }
 
+/** True if the date is after today in APP_TZ. */
 export function isFuture(value: string): boolean {
   return value > todayInAppTz();
 }

@@ -1,3 +1,7 @@
+/**
+ * @file Express application: global middleware, routes and the error handler. Kept apart from server.ts so it holds no listening logic.
+ */
+
 import cors from 'cors';
 import express from 'express';
 import { config } from './config';

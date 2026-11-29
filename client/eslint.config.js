@@ -1,3 +1,7 @@
+/**
+ * @file Lint rules for the client, including the React hook rules.
+ */
+
 import js from '@eslint/js';
 import reactHooks from 'eslint-plugin-react-hooks';
 import reactRefresh from 'eslint-plugin-react-refresh';

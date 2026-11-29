@@ -1,3 +1,7 @@
+/**
+ * @file Input rules for register and login.
+ */
+
 import bcrypt from 'bcryptjs';
 import { z } from 'zod';
 
@@ -12,6 +16,7 @@ const email = z
   .toLowerCase()
   .pipe(z.email({ error: emailMessage }).max(255, emailMessage));
 
+/** Body of POST /api/auth/register. */
 export const registerSchema = z.object({
   name: z.string({ error: nameMessage }).trim().min(1, nameMessage).max(100, 'Name is too long.'),
   email,
@@ -22,6 +27,7 @@ export const registerSchema = z.object({
     .refine((value) => !bcrypt.truncates(value), 'Password is too long.'),
 });
 
+/** Body of POST /api/auth/login. */
 export const loginSchema = z.object({
   email,
   password: z.string({ error: loginPasswordMessage }).min(1, loginPasswordMessage),

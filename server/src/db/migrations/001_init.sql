@@ -1,3 +1,5 @@
+-- Initial schema: users, and their glucose readings (one per slot per day).
+
 CREATE TABLE IF NOT EXISTS users (
   id            SERIAL PRIMARY KEY,
   name          VARCHAR(100) NOT NULL,

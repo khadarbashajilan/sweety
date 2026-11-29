@@ -1,3 +1,7 @@
+/**
+ * @file Entry point: starts the API on the configured port.
+ */
+
 import { app } from './app';
 import { config } from './config';
 

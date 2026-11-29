@@ -1,3 +1,7 @@
+/**
+ * @file Routes mounted at /api/readings. All of them require a logged-in user.
+ */
+
 import { Router } from 'express';
 import { requireAuth } from '../../middleware/auth';
 import { validateBody } from '../../middleware/validate';

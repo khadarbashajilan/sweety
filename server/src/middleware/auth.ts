@@ -1,3 +1,7 @@
+/**
+ * @file Authentication middleware based on a Bearer JWT.
+ */
+
 import type { RequestHandler } from 'express';
 import jwt from 'jsonwebtoken';
 import { config } from '../config';
@@ -9,6 +13,7 @@ declare module 'express-serve-static-core' {
   }
 }
 
+/** Sets req.user from a valid token, otherwise responds 401. */
 export const requireAuth: RequestHandler = (req, _res, next) => {
   const [scheme, token] = (req.headers.authorization ?? '').split(' ');
   const unauthorized = new AppError(401, 'Please log in again.');

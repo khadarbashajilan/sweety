@@ -1,3 +1,7 @@
+/**
+ * @file Lint rules for the server.
+ */
+
 import js from '@eslint/js';
 import { defineConfig, globalIgnores } from 'eslint/config';
 import globals from 'globals';
