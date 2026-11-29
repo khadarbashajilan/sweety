@@ -13,7 +13,7 @@ Sweety is a blood glucose tracker. A patient records up to 4 readings a day and 
 - TypeScript (`strict`) on server and client
 - Server: Node.js LTS, Express 5, `pg` with plain SQL, `zod`, `bcryptjs`, `jsonwebtoken`; compiled to CommonJS
 - Database: PostgreSQL 17 in Docker
-- Client: React, Vite, React Router, Axios, plain CSS
+- Client: React, Vite, React Router, Axios, Recharts (loaded on the Reports page), plain CSS
 - Tooling: `tsx`, ESLint, Prettier
 
 ## Structure

@@ -2,6 +2,8 @@
 
 Last updated: 29 November 2026
 
+**Status:** development is complete. Only submission steps remain.
+
 ## Done
 - Phase 0: server (health route), client (placeholder page), PostgreSQL in Docker, `scripts/check.sh`, `scripts/guard-env.sh` and Git hooks.
 - Phase 1: `server/src/db/pool.ts`, `001_init.sql` and `npm run migrate`. Checked by hand: migration runs twice without error; `users` and `readings` exist; duplicate slot, value 601 and unknown slot are rejected; deleting a user deletes their readings; dates come back as strings.
@@ -13,9 +15,13 @@ Last updated: 29 November 2026
 - Phase 6b: readings page with add, edit, delete (with confirmation), all 7 messages, loading, empty and error states. Checked in a headless browser (33 checks).
 - Phase 6c: reports page with three report cards and empty states. Checked in a headless browser (11 checks).
 - `README.md` written.
+- UI redesigned with light and dark themes.
+- Phase 8 (bonus): `?page=&limit=` on `GET /api/readings`; month trend chart with tooltip and table view; Docker for server and client behind the `app` profile. Checked: pagination limits and errors, chart in both themes and at phone width, full stack in containers.
 
 ## Next
-- Phase 7: screenshots or recording if the submission needs them, then submit.
+- Commit and push the bonus work.
+- Retake the reports screenshots (they predate the chart).
+- Submit the repository link and screenshots (due 1 December 2026).
 
 ## Phases
 - [x] 0. Setup (see Skipped)
@@ -25,12 +31,13 @@ Last updated: 29 November 2026
 - [x] 4. Reports API
 - [x] 5. Seed
 - [x] 6. Frontend
-- [ ] 7. Docs and submission
-- [ ] 8. Bonus (optional)
+- [ ] 7. Docs done; submission pending
+- [x] 8. Bonus (Docker, pagination, chart)
 
 ## Skipped or moved
 - Claude Code hooks and the `phase-check` skill: skipped. The plan still mentions them.
-- Screenshots: not taken, at the user's request.
+- Frontend tests, Redis, reminders and the doctor role.
+- Screenshots are kept in `submit/`, which is not committed.
 
 ## Decisions
 - Features are checked by hand; the project has no tests.
@@ -40,3 +47,4 @@ Last updated: 29 November 2026
 
 ## Open questions
 - Does the assignment allow TypeScript, and agent files in the repo?
+- Does the assignment require automated tests? There are none.

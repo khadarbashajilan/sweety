@@ -1,6 +1,6 @@
 # Sweety
 
-A blood glucose tracker. Record up to 4 readings a day, then view daily, month-to-date and monthly reports.
+A blood glucose tracker. Record up to 4 readings a day, then view daily, month-to-date and monthly reports with a chart of the month.
 
 **Stack:** PostgreSQL, Express, React and Node.js, written in TypeScript.
 
@@ -42,6 +42,20 @@ Open http://localhost:5173 and log in with:
 |---|---|
 | `demo@sweety.app` | `Demo@1234` |
 
+## Run everything in Docker
+
+This needs only Docker. Stop the dev servers first, since it uses the same ports.
+
+```bash
+docker compose --profile app up -d --build --wait
+docker compose exec server sh docker-start.sh npm run seed   # demo account
+```
+
+Open http://localhost:5173. Stop it with `docker compose --profile app down`.
+
+If ports 5000 or 5173 are taken, set others: `API_PORT=5001 WEB_PORT=5174 docker compose --profile app up -d --build`.
+Without a `JWT_SECRET` variable a random one is used, so a restart logs you out.
+
 ## API
 
 All paths start with `/api`. Except health, register and login, send `Authorization: Bearer <token>`.
@@ -59,6 +73,9 @@ All paths start with `/api`. Except health, register and login, send `Authorizat
 | GET | `/reports/daily?date=` | One day |
 | GET | `/reports/month-to-date?date=` | 1st of the month to the date |
 | GET | `/reports/monthly?date=` | The previous month |
+
+Pagination: add `page` and/or `limit` (default 20, maximum 100) to `/readings` to get
+`{ data, page, limit, total, totalPages }`, oldest first. `date` or `from`/`to` are then optional.
 
 Slots: `fasting`, `after_breakfast`, `after_lunch`, `after_dinner`.
 
@@ -85,4 +102,4 @@ Assumptions:
 - The duplicate slot message follows one template, so it reads "an Morning (fasting) reading".
 - The login token is kept in `localStorage`, which is simpler than an httpOnly cookie but less secure.
 
-With more time: httpOnly cookie login with refresh tokens, rate limiting on login, pagination, a chart, Docker for the app itself, and CI.
+With more time: httpOnly cookie login with refresh tokens, rate limiting on login, reminders, a doctor role and CI.
