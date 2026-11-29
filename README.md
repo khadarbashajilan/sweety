@@ -1,6 +1,6 @@
 # Sweety
 
-A blood glucose tracker. Record up to 4 readings a day, then view daily, month-to-date and monthly reports with a chart of the month.
+A blood glucose tracker. Record up to 4 readings a day, then view daily, month-to-date and monthly reports plus a chart of the month on its own page.
 
 **Stack:** PostgreSQL, Express, React and Node.js, written in TypeScript.
 

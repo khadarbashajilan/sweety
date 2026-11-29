@@ -16,6 +16,7 @@ export default function NavBar() {
         <nav aria-label="Main">
           <NavLink to="/readings">Readings</NavLink>
           <NavLink to="/reports">Reports</NavLink>
+          <NavLink to="/chart">Chart</NavLink>
         </nav>
         <div className="account">
           <span>{user?.name}</span>

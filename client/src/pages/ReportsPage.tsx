@@ -2,41 +2,30 @@
  * @file Reports page: daily, month-to-date and monthly summaries for a chosen date.
  */
 
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { api, errorMessage } from '../api/client';
 import ReportCard from '../components/ReportCard';
 import Skeleton from '../components/Skeleton';
-import type { DailyReport, Reading, Report } from '../types';
+import type { DailyReport, Report } from '../types';
 import { todayInAppTz } from '../utils/dates';
 import { dateError } from '../utils/validateReading';
 
-/** Loaded on demand: the charting library is large and only this page needs it. */
-const TrendChart = lazy(() => import('../components/TrendChart'));
-
-/** The outcome of the latest load: either the reports and chart data, or an error. */
+/** The outcome of the latest load: either the three reports or an error. */
 type Loaded = { date: string } & (
-  | { daily: DailyReport; monthToDate: Report; monthly: Report; trend: Reading[]; error?: never }
-  | { error: string }
+  { daily: DailyReport; monthToDate: Report; monthly: Report; error?: never } | { error: string }
 );
 
-/** Fetches all three reports for a date, and the month's readings for the chart. */
+/** Fetches all three reports for a date. */
 async function fetchReports(date: string) {
   const get = <T,>(name: string) =>
     api.get<T>(`/reports/${name}`, { params: { date } }).then((response) => response.data);
 
-  const monthReadings = api
-    .get<{ readings: Reading[] }>('/readings', {
-      params: { from: `${date.slice(0, 7)}-01`, to: date },
-    })
-    .then((response) => response.data.readings);
-
-  const [daily, monthToDate, monthly, trend] = await Promise.all([
+  const [daily, monthToDate, monthly] = await Promise.all([
     get<DailyReport>('daily'),
     get<Report>('month-to-date'),
     get<Report>('monthly'),
-    monthReadings,
   ]);
-  return { daily, monthToDate, monthly, trend };
+  return { daily, monthToDate, monthly };
 }
 
 /** The reports screen. */
@@ -115,13 +104,6 @@ export default function ReportsPage() {
             </ReportCard>
             <ReportCard title="Month-to-date" report={loaded.monthToDate} />
             <ReportCard title="Monthly" report={loaded.monthly} />
-            <Suspense fallback={<Skeleton rows={3} />}>
-              <TrendChart
-                readings={loaded.trend}
-                from={loaded.monthToDate.from}
-                to={loaded.monthToDate.to}
-              />
-            </Suspense>
           </>
         )}
       </div>

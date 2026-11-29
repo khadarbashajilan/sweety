@@ -16,7 +16,7 @@ Last updated: 29 November 2026
 - Phase 6c: reports page with three report cards and empty states. Checked in a headless browser (11 checks).
 - `README.md` written.
 - UI redesigned with light and dark themes.
-- Phase 8 (bonus): `?page=&limit=` on `GET /api/readings`; month trend chart with tooltip and table view; Docker for server and client behind the `app` profile. Checked: pagination limits and errors, chart in both themes and at phone width, full stack in containers.
+- Phase 8 (bonus): `?page=&limit=` on `GET /api/readings`; month trend chart with tooltip and table view (on its own `/chart` page); Docker for server and client behind the `app` profile. Checked: pagination limits and errors, chart in both themes and at phone width, full stack in containers.
 
 ## Next
 - Commit and push the bonus work.
