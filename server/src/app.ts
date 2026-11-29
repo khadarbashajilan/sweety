@@ -3,6 +3,7 @@ import express from 'express';
 import { config } from './config';
 import { errorHandler } from './middleware/errorHandler';
 import { authRoutes } from './modules/auth/auth.routes';
+import { readingsRoutes } from './modules/readings/readings.routes';
 
 export const app = express();
 
@@ -14,5 +15,6 @@ app.get('/api/health', (_req, res) => {
 });
 
 app.use('/api/auth', authRoutes);
+app.use('/api/readings', readingsRoutes);
 
 app.use(errorHandler);
