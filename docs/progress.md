@@ -8,9 +8,10 @@ Last updated: 29 November 2026
 - Phase 2: register, login and `GET /api/auth/me`. Checked with curl, including duplicate email, wrong password, missing and tampered tokens, and that the database stores a bcrypt hash.
 - Phase 3: readings add, list, edit and delete with all 7 rules. Checked by script against the running API (63 checks: rules and their order, boundaries, ownership, full-day edits, simultaneous requests).
 - Phase 4: daily, month-to-date and monthly reports. Checked by script against the running API (31 checks: date ranges incl. January and leap year, figures, empty ranges, other users excluded, future dates).
+- Phase 5: `npm run seed` creates `demo@sweety.app` with readings from the 1st of last month to today. Checked: runs twice, no future dates, some days under 4 readings, high and low outliers, demo login and all three reports work.
 
 ## Next
-- Phase 5: Seed script.
+- Phase 6: Frontend.
 
 ## Phases
 - [x] 0. Setup (see Skipped)
@@ -18,7 +19,7 @@ Last updated: 29 November 2026
 - [x] 2. Auth API
 - [x] 3. Readings API
 - [x] 4. Reports API
-- [ ] 5. Seed
+- [x] 5. Seed
 - [ ] 6. Frontend
 - [ ] 7. Docs and submission
 - [ ] 8. Bonus (optional)
