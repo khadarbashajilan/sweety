@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Keep AI tool names and attribution lines out of commit details.
+set -euo pipefail
+
+tools='claude|anthropic|codex|openai|chatgpt|copilot|gemini|aider|windsurf'
+
+# The message without comment lines or the diff added by `git commit -v`.
+message=$(sed -e '/^# -* >8 -*$/,$d' -e '/^#/d' "$1")
+details=$(printf '%s\n%s\n%s\n' "$message" "$(git var GIT_AUTHOR_IDENT)" "$(git var GIT_COMMITTER_IDENT)")
+
+if printf '%s\n' "$details" |
+  grep -qiE "\b($tools)\b|^co-authored-by:.*\b(cursor|devin)\b|generated (with|by) .*\b(ai|cursor|devin)\b"; then
+  echo "Refusing commit: the message or author names an AI tool." >&2
+  exit 1
+fi
