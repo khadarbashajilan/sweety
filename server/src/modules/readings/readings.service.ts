@@ -47,6 +47,39 @@ export async function listByRange(userId: number, from: string, to: string) {
 /** Readings for a single date, ordered by slot. */
 export const listByDate = (userId: number, date: string) => listByRange(userId, date, date);
 
+/** One page of readings, oldest first, optionally limited to a date range. */
+export async function listPage(
+  userId: number,
+  { page, limit, from, to }: { page: number; limit: number; from?: string; to?: string },
+) {
+  const where = `user_id = $1
+    AND ($2::date IS NULL OR reading_date >= $2)
+    AND ($3::date IS NULL OR reading_date <= $3)`;
+  const filter = [userId, from ?? null, to ?? null];
+
+  const [counted, selected] = await Promise.all([
+    pool.query<{ total: number }>(
+      `SELECT COUNT(*)::int AS total FROM readings WHERE ${where}`,
+      filter,
+    ),
+    pool.query<ReadingRow>(
+      `SELECT ${COLUMNS} FROM readings WHERE ${where}
+       ORDER BY reading_date, array_position($4::text[], slot::text)
+       LIMIT $5 OFFSET $6`,
+      [...filter, SLOT_KEYS, limit, (page - 1) * limit],
+    ),
+  ]);
+  const { total } = counted.rows[0];
+
+  return {
+    data: selected.rows.map(toReading),
+    page,
+    limit,
+    total,
+    totalPages: Math.ceil(total / limit),
+  };
+}
+
 /** Rules 6 and 7. excludeId is the reading being edited (0 when creating). */
 async function checkDayRules(
   client: PoolClient,

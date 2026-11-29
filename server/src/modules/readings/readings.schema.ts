@@ -55,4 +55,21 @@ export const listQuerySchema = z.union(
   { error: invalidDate },
 );
 
+/** A whole number from 1 to max, given as a query string. */
+const wholeNumber = (max: number, message: string) =>
+  z
+    .string({ error: message })
+    .regex(/^\d+$/, message)
+    .transform(Number)
+    .refine((n) => n >= 1 && n <= max, message);
+
+/** Query of the paginated list: ?page=&limit=, optionally narrowed by date or range. */
+export const pageQuerySchema = z.object({
+  page: wholeNumber(1_000_000, 'Page must be a whole number from 1 to 1000000.').default(1),
+  limit: wholeNumber(100, 'Limit must be a whole number from 1 to 100.').default(20),
+  date: date.optional(),
+  from: date.optional(),
+  to: date.optional(),
+});
+
 export type ReadingInput = z.infer<typeof readingSchema>;

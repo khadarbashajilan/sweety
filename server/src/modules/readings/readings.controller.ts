@@ -5,7 +5,7 @@
 import type { Request, Response } from 'express';
 import { parse } from '../../middleware/validate';
 import { AppError } from '../../utils/AppError';
-import { listQuerySchema } from './readings.schema';
+import { listQuerySchema, pageQuerySchema } from './readings.schema';
 import * as readingsService from './readings.service';
 
 /** Reads :id. Anything but a positive 32-bit integer cannot exist, so it is a 404. */
@@ -18,10 +18,24 @@ function readingId(req: Request): number {
   return id;
 }
 
-/** GET /api/readings */
+/** GET /api/readings. With ?page or ?limit the result is paginated. */
 export async function list(req: Request, res: Response) {
-  const query = parse(listQuerySchema, req.query);
   const userId = req.user!.id;
+
+  if (req.query.page !== undefined || req.query.limit !== undefined) {
+    const { page, limit, date, from, to } = parse(pageQuerySchema, req.query);
+    res.json(
+      await readingsService.listPage(userId, {
+        page,
+        limit,
+        from: date ?? from,
+        to: date ?? to,
+      }),
+    );
+    return;
+  }
+
+  const query = parse(listQuerySchema, req.query);
 
   const readings =
     'date' in query
